@@ -5,11 +5,16 @@ import { Jimmy, ProjectBunny, TrailSnail, Frog } from "./FieldAnimals";
 const work = [
   { year: 2026, label: "PERSONAL / DATA VISUALIZATION", title: "P.R.N.D.L NYC",
     href: "/prndl",
-    example: "/prndl-example.jpg",
+    example: { src: "/prndl-example.jpg", width: 1140, height: 1073, maxWidth: 576,
+      alt: "Grade F for very high ticket activity. 27 tickets between 9 and 10 a.m. across 17 Mondays.",
+      caption: "Sample grade near Penn Station · Monday at 9:15 a.m." },
     summary: "Park at youR owN risk Dude Lol",
     details: "Thinking of parking “illegally” for just five minutes? Pick a spot on the NYC map to see its ticket risk score, graded A to F. It compares past ticket activity at this hour with other hours in the same area on the same weekday. Park at your own risk!",
     tags: ["ChatGPT", "NYC Open Data", "Data visualization"], tone: "cream" },
   { year: 2020, label: "PERSONAL / MOBILE", title: "Cook’d",
+    example: { src: "/cookd-recipe.png", width: 608, height: 1200, maxWidth: 220,
+      alt: "Cook’d recipe screen showing sliced NY strip steak with flaky salt and a 20-minute cook time.",
+      caption: "Sample recipe from Cook’d · NY strip with flaky salt" },
     href: "https://github.com/Do-Jest-While-True",
     summary: "A social recipe app for sharing what’s cooking.",
     details: "I built a React Native social recipe app and led user research, prioritization, and iterative product development.",
@@ -112,11 +117,11 @@ export function FieldNotesHome() {
                 </summary>
                 <div className="field-card-detail">
                   <p>{item.details}</p>
-                  {item.example && <figure className="mt-5 max-w-xl">
-                    <a href={item.example} target="_blank" rel="noopener noreferrer">
-                      <Image src={item.example} width={1140} height={1073} unoptimized className="w-full h-auto rounded-lg" alt="Grade F for very high ticket activity. 27 tickets between 9 and 10 a.m. across 17 Mondays." />
+                  {item.example && <figure className="mt-5" style={{maxWidth: item.example.maxWidth}}>
+                    <a href={item.example.src} target="_blank" rel="noopener noreferrer">
+                      <Image src={item.example.src} width={item.example.width} height={item.example.height} unoptimized className="w-full h-auto rounded-lg" alt={item.example.alt} />
                     </a>
-                    <figcaption className="mt-2 text-xs">Sample grade near Penn Station · Monday at 9:15 a.m.</figcaption>
+                    <figcaption className="mt-2 text-xs">{item.example.caption}</figcaption>
                   </figure>}
                 </div>
               </details>
