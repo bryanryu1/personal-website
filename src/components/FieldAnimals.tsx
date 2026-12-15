@@ -97,6 +97,7 @@ function useBunnyPosition() {
 type TrailPoint = { x: number; y: number };
 
 function useSnailPace(paused: boolean) {
+  const [finished, setFinished] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const distance = useRef(0);
   const started = useRef(false);
@@ -138,6 +139,7 @@ function useSnailPace(paused: boolean) {
       lastTime = time;
       draw();
       if (distance.current < total) frame = requestAnimationFrame(tick);
+      else setFinished(true);
     };
     const run = () => {
       if (!frame && started.current && !paused && !reduced.matches && !document.hidden && distance.current < total) {
@@ -198,7 +200,7 @@ function useSnailPace(paused: boolean) {
       reduced.removeEventListener("change",visibility);
     };
   }, [paused]);
-  return ref;
+  return {ref, finished};
 }
 
 export function ProjectBunny() {
@@ -209,12 +211,22 @@ export function ProjectBunny() {
 }
 
 export function TrailSnail() {
+  const [trip, setTrip] = useState(0);
+  return <SnailTrip key={trip} restart={() => setTrip(n => n + 1)} />;
+}
+
+function SnailTrip({restart}: {restart: () => void}) {
   const [paused, setPaused] = useState(false);
-  const ref = useSnailPace(paused);
+  const {ref, finished} = useSnailPace(paused);
   return <><svg className="snail-route" aria-hidden="true"><polyline fill="none" /></svg><div ref={ref} className="field-critter trail-snail" role="img" aria-label="A snail weaving around the career cards: slow and steady">
     <pre aria-hidden="true">{"  ___   o o\n / @ \\ _|/\n \\___/____)"}</pre>
     <span>slow and<br />steady</span>
-  </div><button type="button" className="snail-control" onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? "Resume snail" : "Pause snail"}</button></>;
+  </div>
+  <button type="button" className="snail-control" onClick={finished ? restart : () => setPaused(!paused)}>
+    {finished ? "Reset snail" : paused ? "Resume snail" : "Pause snail"}
+  </button>
+  {finished && <button type="button" className="snail-control snail-reset" onClick={restart}>Reset snail</button>}
+  </>;
 }
 
 export function Frog() {

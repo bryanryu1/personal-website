@@ -1,11 +1,13 @@
+import Image from "next/image";
 import "./field-notes.css";
 import { Jimmy, ProjectBunny, TrailSnail, Frog } from "./FieldAnimals";
 
 const work = [
   { year: 2026, label: "PERSONAL / DATA VISUALIZATION", title: "P.R.N.D.L NYC",
-    href: "/prndl-nyc",
+    href: "/prndl",
+    example: "/prndl-example.jpg",
     summary: "Park at youR owN risk Dude Lol",
-    details: "Built in ChatGPT, P.R.N.D.L NYC turns NYC parking-ticket data into an interactive map and a location-based risk score. Park at your own risk!",
+    details: "Thinking of parking “illegally” for just five minutes? Pick a spot on the NYC map to see its ticket risk score, graded A to F. It compares past ticket activity at this hour with other hours in the same area on the same weekday. Park at your own risk!",
     tags: ["ChatGPT", "NYC Open Data", "Data visualization"], tone: "cream" },
   { year: 2020, label: "PERSONAL / MOBILE", title: "Cook’d",
     href: "https://github.com/Do-Jest-While-True",
@@ -46,7 +48,7 @@ const journey = [
     heading: "Closer to the customer",
     place: "Aircall · 2022–2025",
     role: "Solutions engineering",
-    description: "Grew from associate to senior solutions engineer, focused on both presales and postsales. Named Aircall’s 2024 Global Top Performer and led research for a WhatsApp integration proposal.",
+    description: "Closing deals and building solutions for customers.",
   },
   {
     number: "05",
@@ -108,7 +110,15 @@ export function FieldNotesHome() {
                   <div className="field-card-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                   <span className="field-card-prompt">Note <span aria-hidden="true">+</span></span>
                 </summary>
-                <div className="field-card-detail"><p>{item.details}</p></div>
+                <div className="field-card-detail">
+                  <p>{item.details}</p>
+                  {item.example && <figure className="mt-5 max-w-xl">
+                    <a href={item.example} target="_blank" rel="noopener noreferrer">
+                      <Image src={item.example} width={1140} height={1073} unoptimized className="w-full h-auto rounded-lg" alt="Grade F for very high ticket activity. 27 tickets between 9 and 10 a.m. across 17 Mondays." />
+                    </a>
+                    <figcaption className="mt-2 text-xs">Sample grade near Penn Station · Monday at 9:15 a.m.</figcaption>
+                  </figure>}
+                </div>
               </details>
             ))}
           </div>
