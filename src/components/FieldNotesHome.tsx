@@ -9,6 +9,7 @@ const work = [
       alt: "Grade F for very high ticket activity. 27 tickets between 9 and 10 a.m. across 17 Mondays.",
       caption: "Sample grade near Penn Station · Monday at 9:15 a.m." },
     summary: "Park at youR owN risk Dude Lol",
+    explanation: "Pick a spot on the NYC map to see an A–F grade based on past parking tickets nearby at this time of day.",
     details: "Thinking of parking “illegally” for just five minutes? Pick a spot on the NYC map to see its ticket risk score, graded A to F. It compares past ticket activity at this hour with other hours in the same area on the same weekday. Park at your own risk!",
     tags: ["ChatGPT", "NYC Open Data", "Data visualization"], tone: "cream" },
   { year: 2020, label: "PERSONAL / MOBILE", title: "Cook’d",
@@ -112,6 +113,7 @@ export function FieldNotesHome() {
                   <div className="field-card-meta"><span>{item.year} / {item.label}</span><a className="field-card-open" href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${item.title} (opens in a new tab)`}>↗</a></div>
                   <h3><a href={item.href} target="_blank" rel="noopener noreferrer">{item.title}</a></h3>
                   <p>{item.summary}</p>
+                  {item.explanation && <p>{item.explanation}</p>}
                   <div className="field-card-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                   <span className="field-card-prompt">Note <span aria-hidden="true">+</span></span>
                 </summary>
